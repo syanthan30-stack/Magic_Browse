@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Web OS - iOS Style</title>
+    <link rel="stylesheet" href="style_2.css">
+</head>
+<body>
+
+    <div id="main-viewport">
+        <div id="home-view"></div>
+        
+        <div id="recents-view" class="hidden">
+            <div class="category-section">
+                <h2 class="category-title">Recently Opened 🕒</h2>
+                <div class="app-grid" id="history-grid"></div>
+                <p id="no-history-msg" class="hidden" style="color:var(--text-sub); text-align:center; margin-top:20px;">No recent apps.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dock-container">
+        <button class="dock-btn" onclick="UI.goBack()" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <button class="dock-btn" onclick="UI.goHome()" title="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </button>
+
+        <div class="search-wrapper">
+            <svg class="search-icon-inner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search" autocomplete="off">
+        </div>
+
+        <button class="dock-btn" onclick="UI.toggleRecents()" title="Recents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </button>
+    </div>
+
+    <div id="appModal" class="modal" onclick="UI.closeModal(event)">
+        <div class="modal-card">
+            <div class="modal-close" onclick="UI.forceCloseModal()">✕</div>
+            <img id="mIcon" class="modal-icon" src="" alt="App Icon">
+            <h2 id="mName">App Name</h2>
+            <div id="mRating" class="modal-rating">★★★★★</div>
+            <p id="mDesc">Description goes here.</p>
+            <a id="mLink" href="#" target="_blank" class="modal-btn">Open App</a>
+        </div>
+    </div>
+
+    <script src="script_2.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMB Account Portal</title>
+    <link rel="stylesheet" href="style_1.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="wrapper">
+        
+        <div id="view_SignIn" class="form-section active">
+            <h1>Hello SMB user</h1>
+            <form id="SignInPage">
+                <input type="email" id="signin_email" placeholder="Enter valid SMB email" required>
+                <input type="password" id="signin_password" placeholder="Enter valid password" required>
+                <button id="SignIn">Sign In</button>
+                <div style="text-align: center; margin: 10px 0; color: #aaa;">or</div>
+                <button id="CreateNewAccount">Create New Account</button>
+            </form>
+        </div>
+
+        <div id="view_CreateStep1" class="form-section">
+            <h1>Personal Details</h1>
+            <form id="CreateAccountPage_1">
+                <input type="text" id="textFirstname" placeholder="Firstname" required>
+                <input type="text" id="textLastname" placeholder="Lastname" required>
+                <input type="number" id="number_age" placeholder="Enter age">
+                <input type="date" id="date">
+                
+                <div class="radio-group">
+                    <label>Gender:</label>
+                    <input type="radio" name="gender" id="radio_male" value="male"> <label for="radio_male">Male</label>
+                    <input type="radio" name="gender" id="radio_female" value="female"> <label for="radio_female">Female</label>
+                </div>
+
+                <button id="nextPage">Next</button>
+            </form>
+        </div>
+
+        <div id="view_CreateStep2" class="form-section">
+            <h1>SMB Account</h1>
+            <form id="CreateAccountPage_2">
+                <input type="email" id="signup_email" placeholder="Create a SMB email" required>
+                <input type="email" id="signup_confirm_email" placeholder="Confirm SMB email" required>
+                <input type="password" id="signup_password" placeholder="Create a password" required>
+                <input type="password" id="confirm_password" placeholder="Confirm password" required>
+                <input type="submit" value="Create Account" id="CreateAccount">
+            </form>
+        </div>
+
+    </div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    const btnToCreate = document.getElementById('CreateNewAccount');
+    const btnToStep2 = document.getElementById('nextPage');
+
+    // Helper to switch views with 3D transition
+    function switchView(currentView, nextView) {
+        // 1. Mark current as leaving (moves it forward and fades out)
+        currentView.classList.remove('active');
+        currentView.classList.add('leaving');
+
+        // 2. Wait slightly, then bring in next view (moves from back to neutral)
+        setTimeout(() => {
+            currentView.classList.remove('leaving'); // Reset state
+            nextView.classList.add('active');
+        }, 500); // 300ms delay for overlap
+    }
+    const wrapper = document.querySelector('.wrapper');
+    document.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth / 2 - e.pageX) / 25;
+        const y = (window.innerHeight / 2 - e.pageY) / 25;
+        wrapper.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+});
+</script>
+    <script src="script_1.js"></script>
+</body>
+</html>
